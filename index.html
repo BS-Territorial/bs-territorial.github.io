@@ -245,7 +245,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .cases{background:var(--card)}
 .gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:24px}
 .gal figure{flex:0 0 min(82%,420px);scroll-snap-align:start;margin:0;background:var(--bg);border-radius:14px;overflow:hidden}
-.gal img{display:block;width:100%;height:300px;object-fit:contain;background:light-dark(#eef2f1,#192023)}
+.gal img{display:block;width:100%;height:300px;object-fit:contain;cursor:zoom-in;background:light-dark(#eef2f1,#192023)}
 .gal figcaption{padding:14px 16px 18px}.gal h3{font-size:17px;margin-bottom:6px}.gal p{margin:0;font-size:14.5px;color:var(--mut)}
 .galnav{display:flex;gap:10px;justify-content:flex-end;margin-top:-50px;position:relative}
 .galnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
@@ -363,18 +363,22 @@ pt.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)showP(b.da
 
 // galeria
 const CASES=[
+ ['img/vr06_potencial.jpg','Potencial para uma nova academia','Volta Redonda · índice que combina demanda, renda, concorrência e fluxo, com os 5 bairros prioritários.'],
+ ['img/vr05_tempo_a_pe.jpg','Tempo a pé até a academia mais próxima','Volta Redonda · caminho mínimo pelas ruas e vazios de atendimento em áreas com renda compatível.'],
+ ['img/vr02_bivariado.jpg','Renda x densidade','Volta Redonda · mapa bivariado para achar bairros densos e com renda compatível.'],
+ ['img/vr01_renda.jpg','Perfil de renda','Volta Redonda · renda média do responsável por domicílio, por setor censitário.'],
+ ['img/vr03_concorrencia.jpg','Concorrência de academias','Volta Redonda · concentração dos concorrentes diretos de uma rede de musculação de baixo custo.'],
+ ['img/vr04_fluxo.jpg','Geradores de fluxo','Volta Redonda · onde se concentram os polos que atraem pessoas ao longo do dia.'],
+ ['img/ita02_due_diligence.jpg','Due diligence: raios de influência do Lixão de Itaoca','São Gonçalo · população exposta a 500 m, 2 km e 5 km do antigo lixão.'],
+ ['img/ita01_localizacao.jpg','Localização do antigo Lixão de Itaoca','São Gonçalo · bairro Itaoca, às margens da Baía de Guanabara.'],
  ['img/ap33_territorios.jpg','Territórios da Atenção Primária','Rio de Janeiro, AP 3.3 · setores agrupados pela unidade mais próxima na rede de ruas.'],
  ['img/ap33_distancia.jpg','Distância até a unidade de saúde','Rio de Janeiro, AP 3.3 · caminho mínimo pelas ruas até a unidade mais próxima.'],
- ['img/acad_conc.jpg','Concorrência de academias','Volta Redonda · mapa de calor dos concorrentes diretos de uma rede de musculação de baixo custo.'],
- ['img/acad_fluxo.jpg','Geradores de fluxo','Volta Redonda · onde se concentram os polos que atraem pessoas ao longo do dia.'],
- ['img/acad_biv.jpg','Renda x densidade','Volta Redonda · mapa bivariado para achar bairros densos e com renda compatível.'],
- ['img/itaoca.jpg','Restrição ambiental do Lixão de Itaoca','São Gonçalo · zonas de 500 m, 2 km e 5 km para due diligence de terrenos.'],
  ['img/rmrj.jpg','Densidade e rede de trens','Região Metropolitana · população por setor censitário e ramais da SuperVia.'],
  ['img/aglom.jpg','Aglomeração urbana','Sul Fluminense · a mancha contínua de Volta Redonda, Barra Mansa e Pinheiral.'],
  ['img/usosolo.jpg','Uso e ocupação do solo','Região de Volta Redonda-Barra Mansa · MapBiomas 2024.'],
  ['img/centralidades.jpg','Centro e subcentros','Volta Redonda · leitura das centralidades urbanas.']];
 const gal=document.getElementById('gal');
-gal.innerHTML=CASES.map(c=>'<figure><img loading="lazy" src="'+c[0]+'" alt="'+esc(c[1])+'"><figcaption><h3>'+esc(c[1])+'</h3><p>'+esc(c[2])+'</p></figcaption></figure>').join('');
+gal.innerHTML=CASES.map(c=>'<figure><a href="'+c[0]+'" target="_blank" rel="noopener" title="Abrir o mapa em tamanho grande"><img loading="lazy" src="'+c[0]+'" alt="'+esc(c[1])+'"></a><figcaption><h3>'+esc(c[1])+'</h3><p>'+esc(c[2])+'</p></figcaption></figure>').join('');
 const step=d=>{const f=gal.querySelector('figure');gal.scrollBy({left:d*(f?f.offsetWidth+18:300),behavior:'smooth'})};
 document.getElementById('gp').addEventListener('click',()=>step(-1));document.getElementById('gn').addEventListener('click',()=>step(1));
 gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
